@@ -22,6 +22,6 @@ if [[ ! -f "$state/reader.jks" ]]; then
     chmod 600 "$state/reader.jks" "$state/password"
 fi
 mkdir -p dist
-"$signer" sign --ks "$state/reader.jks" --ks-key-alias commitstrip-reader --ks-pass "file:$state/password" --key-pass "file:$state/password" --v4-signing-enabled false --out dist/commitstrip-reader-arm64.apk "$apk"
+"$signer" sign --ks "$state/reader.jks" --ks-key-alias commitstrip-reader --ks-pass "file:$state/password" --v4-signing-enabled false --out dist/commitstrip-reader-arm64.apk "$apk"
 "$signer" verify dist/commitstrip-reader-arm64.apk
 printf 'APK prêt : %s\n' "$project/dist/commitstrip-reader-arm64.apk"
