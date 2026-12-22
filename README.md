@@ -1,10 +1,27 @@
 # CommitStrip Reader
 
-Lecteur personnel non officiel de [CommitStrip](https://www.commitstrip.com/fr/), développé en React Native avec Expo. Une planche aléatoire en un clic, en français ou en anglais, avec un thème suivant le système. Les images restent hébergées par CommitStrip et leur signature est conservée. Chaque planche propose un lien vers sa publication originale.
+<img src="assets/icon.png" width="96" alt="CommitStrip Reader icon">
 
-Ce projet est non commercial et n'est pas affilié aux auteurs. Aucune planche n'est redistribuée dans le dépôt. Voir les [conditions d'utilisation des strips](https://www.commitstrip.com/fr/about/).
+An unofficial, free React Native / Expo reader for [CommitStrip](https://www.commitstrip.com/en/), the webcomic about developers. Discover a new random comic with one tap.
 
-## Développement
+[Lire en français](README.fr.md)
+
+## Download
+
+**[Download the Android APK (ARM64)](https://github.com/AndreaBeyer/CommitStrip/releases/latest)**
+
+- Tested on Samsung Galaxy Z Fold7 (Android, arm64-v8a).
+- Internet connection required; the APK runs independently of a development server.
+- No account, advertisements, analytics, or in-app purchases.
+
+## Features
+
+- A large **Random strip** button at the bottom, with no immediate repetition.
+- French and English comics, responsive phone and tablet layout, system light/dark theme.
+- Original images loaded directly from CommitStrip, with attribution and a link to each original publication.
+- Handles loading and connection errors, with retry.
+
+## Developer setup
 
 ```sh
 npm ci
@@ -13,8 +30,8 @@ npm run check
 npm start
 ```
 
-Connexion Internet nécessaire pour lire les planches. Le bouton « Au hasard » utilise la pagination actuelle de l'API WordPress officielle et ignore les publications sans planche. La version locale ne nécessite aucun serveur applicatif.
+Build a standalone Android APK (arm64-v8a) with Android SDK and Java installed: `npm run build:apk:local`. The output is `dist/commitstrip-reader-arm64.apk`. A dedicated local signing key is stored outside the repository.
 
-## APK Android autonome (arm64)
+## Credits and independence
 
-`npm run build:apk:local` génère un APK de test local signé avec une clé dédiée, conservée hors du dépôt. Le fichier est disponible dans `dist/commitstrip-reader-arm64.apk`.
+This is an unofficial, non-commercial reader, not affiliated with CommitStrip or its authors. All comics and their signatures belong to CommitStrip; none are bundled in the source or APK. Read their [usage terms](https://www.commitstrip.com/en/about/). The reader uses the site's public WordPress API; the availability of the archive depends on the original website.
