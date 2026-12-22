@@ -1,24 +1,35 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View, useColorScheme, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, Share, StyleSheet, Text, View, useColorScheme, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { randomStrip, type Language, type Strip } from './src/commitstrip';
+import { shareComicLink } from './src/share.ts';
 
 const words = {
   fr: { title: 'CommitStrip', subtitle: 'LECTEUR NON OFFICIEL', random: 'Au hasard', next: 'Une autre BD',
     loading: 'On cherche une planche…', error: 'Impossible de charger une planche.', retry: 'Réessayer',
     original: 'Voir sur CommitStrip ↗', credit: '© CommitStrip · Publication originale', welcome: 'Une dose d’humour de développeur, à chaque clic.',
-    imageError: 'Image indisponible. Réessaie ou ouvre la publication originale.' },
+    share: 'Partager le lien', shareError: 'Impossible d’ouvrir le menu de partage.', imageError: 'Image indisponible. Réessaie ou ouvre la publication originale.' },
   en: { title: 'CommitStrip', subtitle: 'UNOFFICIAL READER', random: 'Random strip', next: 'Another comic',
     loading: 'Finding a comic…', error: 'Could not load a comic.', retry: 'Try again', original: 'View on CommitStrip ↗',
     credit: '© CommitStrip · Original publication', welcome: 'A little developer humor with every tap.',
-    imageError: 'Image unavailable. Try again or open the original post.' },
+    share: 'Share link', shareError: 'Could not open the share menu.', imageError: 'Image unavailable. Try again or open the original post.' },
 };
 const palette = {
   dark: {bg:'#10121B', card:'#1A1D29', elevated:'#232638', border:'#33364B', text:'#F4F2FF', muted:'#ABAEC3', primary:'#B4A7FF', ink:'#1A143B', error:'#FFADA9'},
   light:{bg:'#F4F3FA', card:'#FFFFFF', elevated:'#E8E5F4', border:'#DDD9EB', text:'#191725', muted:'#676278', primary:'#5742CB', ink:'#FFFFFF', error:'#B63137'},
 };
+
+function ShareIcon({color}:{color:string}) {
+  return <View style={styles.shareIcon} pointerEvents="none" accessible={false}>
+    <View style={[styles.shareLine,{backgroundColor:color,top:7,transform:[{rotate:'-26.565deg'}]}]}/>
+    <View style={[styles.shareLine,{backgroundColor:color,top:15,transform:[{rotate:'26.565deg'}]}]}/>
+    <View style={[styles.shareDot,{backgroundColor:color,left:1,top:9}]}/>
+    <View style={[styles.shareDot,{backgroundColor:color,left:17,top:1}]}/>
+    <View style={[styles.shareDot,{backgroundColor:color,left:17,top:17}]}/>
+  </View>;
+}
 
 function Reader() {
   const dark = useColorScheme() === 'dark';
@@ -58,6 +69,7 @@ function Reader() {
 
   const formattedDate = strip?.date ? new Date(strip.date+'T12:00:00').toLocaleDateString(language==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'long',year:'numeric'}) : '';
   const openOriginal = () => { if (strip) void Linking.openURL(strip.link).catch(()=>setError(true)); };
+  const shareOriginal = () => { void shareComicLink(strip, content=>Share.share(content)).catch(()=>Alert.alert(copy.shareError)); };
 
   return (
     <SafeAreaView style={[styles.root,{backgroundColor:c.bg}]}>
@@ -115,11 +127,17 @@ function Reader() {
         </View>
       </ScrollView>
       <View style={[styles.footer,{backgroundColor:c.bg,borderTopColor:c.border}]}>
-        <Pressable accessibilityRole="button" accessibilityState={{disabled:busy,busy}} disabled={busy} onPress={()=>void load(language)}
-          style={({pressed})=>[styles.randomButton,{width:contentWidth,backgroundColor:c.primary,opacity:busy?0.65:pressed?0.82:1}]}>
-          {busy?<ActivityIndicator color={c.ink}/>:<Text style={{color:c.ink,fontSize:27,fontWeight:'700'}}>⤨</Text>}
-          <Text style={[styles.buttonText,{color:c.ink}]}>{busy?copy.loading:copy.random}</Text>
-        </Pressable>
+        <View style={[styles.footerActions,{width:contentWidth}]}>
+          <Pressable accessibilityRole="button" accessibilityState={{disabled:busy,busy}} disabled={busy} onPress={()=>void load(language)}
+            style={({pressed})=>[styles.randomButton,{backgroundColor:c.primary,opacity:busy?0.65:pressed?0.82:1}]}>
+            {busy?<ActivityIndicator color={c.ink}/>:<Text style={{color:c.ink,fontSize:27,fontWeight:'700'}}>⤨</Text>}
+            <Text style={[styles.buttonText,{color:c.ink}]}>{busy?copy.loading:copy.random}</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel={copy.share} accessibilityState={{disabled:!strip}} disabled={!strip} onPress={shareOriginal}
+            style={({pressed})=>[styles.shareButton,{backgroundColor:c.elevated,opacity:!strip?0.4:pressed?0.82:1}]}>
+            <ShareIcon color={c.primary}/>
+          </Pressable>
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -146,6 +164,11 @@ const styles = StyleSheet.create({
   placeholder:{minHeight:340,borderRadius:22,borderWidth:1,justifyContent:'center',alignItems:'center',gap:16},
   notice:{borderRadius:16,padding:16,borderWidth:1,alignItems:'center'},
   footer:{padding:16,paddingTop:12,borderTopWidth:StyleSheet.hairlineWidth,alignItems:'center'},
-  randomButton:{minHeight:59,borderRadius:20,justifyContent:'center',alignItems:'center',flexDirection:'row',gap:10,paddingHorizontal:16},
-  buttonText:{fontSize:17,fontWeight:'800'},
+  footerActions:{flexDirection:'row',gap:10,alignItems:'center'},
+  shareButton:{width:59,height:59,borderRadius:20,alignItems:'center',justifyContent:'center'},
+  shareIcon:{width:24,height:24},
+  shareLine:{position:'absolute',left:3,width:18,height:2,borderRadius:1},
+  shareDot:{position:'absolute',width:6,height:6,borderRadius:3},
+  randomButton:{flex:1,minHeight:59,borderRadius:20,justifyContent:'center',alignItems:'center',flexDirection:'row',gap:10,paddingHorizontal:16},
+  buttonText:{fontSize:17,fontWeight:'800',flexShrink:1,textAlign:'center'},
 });

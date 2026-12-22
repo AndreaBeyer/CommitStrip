@@ -19,6 +19,7 @@ Lecteur gratuit et non officiel en React Native / Expo pour [CommitStrip](https:
 - Gros bouton **Au hasard** en bas, sans répétition immédiate.
 - Planches françaises et anglaises, interface adaptée aux téléphones et tablettes, thème clair/sombre du système.
 - Images originales chargées directement depuis CommitStrip, avec attribution et lien vers chaque publication.
+- Une icône ouvre le menu de partage Android avec le lien original de la planche affichée.
 - Gestion du chargement et des erreurs de connexion, avec possibilité de réessayer.
 
 ## Développement

@@ -19,6 +19,7 @@ An unofficial, free React Native / Expo reader for [CommitStrip](https://www.com
 - A large **Random strip** button at the bottom, with no immediate repetition.
 - French and English comics, responsive phone and tablet layout, system light/dark theme.
 - Original images loaded directly from CommitStrip, with attribution and a link to each original publication.
+- A share icon opens the Android share menu with the current comic’s original link.
 - Handles loading and connection errors, with retry.
 
 ## Developer setup
