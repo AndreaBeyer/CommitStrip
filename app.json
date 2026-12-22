@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "CommitStrip Reader",
+    "slug": "commitstrip-reader",
+    "version": "0.1.0",
+    "userInterfaceStyle": "automatic",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "fr.andreabeyer.commitstripreader",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#222536"
+      }
+    },
+    "ios": {"bundleIdentifier": "fr.andreabeyer.commitstripreader"},
+    "web": {"bundler": "metro", "favicon": "./assets/icon.png"}
+  }
+}
