@@ -9,7 +9,7 @@ mkdir -p "$TMPDIR"
 export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Djava.io.tmpdir=$TMPDIR"
 signer="$(find "$sdk/build-tools" -mindepth 2 -maxdepth 2 -name apksigner -executable -print | sort -V | tail -1)"
 test -x "$signer"
-if [[ ! -x android/gradlew ]]; then npx --no-install expo prebuild --platform android --no-install; fi
+npx --no-install expo prebuild --platform android --no-install
 (cd android && ./gradlew --no-daemon --max-workers=2 -PreactNativeArchitectures=arm64-v8a :app:assembleRelease)
 apk="$project/android/app/build/outputs/apk/release/app-release.apk"
 test -f "$apk"
