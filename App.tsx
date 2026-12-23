@@ -21,6 +21,24 @@ const palette = {
   light:{bg:'#F4F3FA', card:'#FFFFFF', elevated:'#E8E5F4', border:'#DDD9EB', text:'#191725', muted:'#676278', primary:'#5742CB', ink:'#FFFFFF', error:'#B63137'},
 };
 
+function ShuffleIcon({color}:{color:string}) {
+  const segments = [
+    [2, 4, 5, 4], [5, 4, 15, 16], [15, 16, 18, 16],
+    [2, 16, 5, 16], [5, 16, 15, 4], [15, 4, 18, 4],
+    [15, 1, 18, 4], [18, 4, 15, 7],
+    [15, 13, 18, 16], [18, 16, 15, 19],
+  ];
+  return <View style={{width:22,height:20,flexShrink:0}} pointerEvents="none" accessible={false}>
+    {segments.map(([x1,y1,x2,y2],i)=>{
+      const length = Math.hypot(x2-x1,y2-y1);
+      const angle = Math.atan2(y2-y1,x2-x1);
+      return <View key={i} style={{position:'absolute',backgroundColor:color,borderRadius:1,
+        width:length+1,height:2,left:1+(x1+x2-length-1)/2,top:(y1+y2)/2-1,
+        transform:[{rotate:`${angle}rad`}]}}/>;
+    })}
+  </View>;
+}
+
 function ShareIcon({color}:{color:string}) {
   return <View style={styles.shareIcon} pointerEvents="none" accessible={false}>
     <View style={[styles.shareLine,{backgroundColor:color,top:7,transform:[{rotate:'-26.565deg'}]}]}/>
@@ -130,7 +148,7 @@ function Reader() {
         <View style={[styles.footerActions,{width:contentWidth}]}>
           <Pressable accessibilityRole="button" accessibilityState={{disabled:busy,busy}} disabled={busy} onPress={()=>void load(language)}
             style={({pressed})=>[styles.randomButton,{backgroundColor:c.primary,opacity:busy?0.65:pressed?0.82:1}]}>
-            {busy?<ActivityIndicator color={c.ink}/>:<Text style={{color:c.ink,fontSize:27,fontWeight:'700'}}>⤨</Text>}
+            {busy?<ActivityIndicator color={c.ink}/>:<ShuffleIcon color={c.ink}/>}
             <Text style={[styles.buttonText,{color:c.ink}]}>{busy?copy.loading:copy.random}</Text>
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={copy.share} accessibilityState={{disabled:!strip}} disabled={!strip} onPress={shareOriginal}
@@ -170,5 +188,5 @@ const styles = StyleSheet.create({
   shareLine:{position:'absolute',left:3,width:18,height:2,borderRadius:1},
   shareDot:{position:'absolute',width:6,height:6,borderRadius:3},
   randomButton:{flex:1,minHeight:59,borderRadius:20,justifyContent:'center',alignItems:'center',flexDirection:'row',gap:10,paddingHorizontal:16},
-  buttonText:{fontSize:17,fontWeight:'800',flexShrink:1,textAlign:'center'},
+  buttonText:{fontSize:17,fontWeight:'800',includeFontPadding:false,flexShrink:1,textAlign:'center'},
 });
